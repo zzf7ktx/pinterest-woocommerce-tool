@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pinterest WooCommerce Tool</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <header class="hero">
+        <h1>Pinterest x WooCommerce Automation</h1>
+        <p>Kết nối 1 tài khoản Pinterest với nhiều store, tạo board theo danh mục và pin tự động.</p>
+      </header>
+
+      <section class="card">
+        <h2>1) Kết nối Pinterest</h2>
+        <form id="account-form" class="form-grid">
+          <label>
+            Tên hiển thị
+            <input type="text" name="displayName" placeholder="Ví dụ: Pinterest Team VN" />
+          </label>
+          <label>
+            Pinterest Access Token
+            <input type="password" name="accessToken" required />
+          </label>
+          <button type="submit">Lưu tài khoản Pinterest</button>
+        </form>
+
+        <label>
+          Chọn tài khoản Pinterest
+          <select id="account-select"></select>
+        </label>
+      </section>
+
+      <section class="card">
+        <h2>2) Kết nối WooCommerce Store</h2>
+        <form id="store-form" class="form-grid">
+          <label>
+            Tên Store
+            <input type="text" name="name" required />
+          </label>
+          <label>
+            Base URL Store
+            <input type="url" name="baseUrl" placeholder="https://example.com" required />
+          </label>
+          <label>
+            Consumer Key
+            <input type="text" name="consumerKey" required />
+          </label>
+          <label>
+            Consumer Secret
+            <input type="password" name="consumerSecret" required />
+          </label>
+          <button type="submit">Lưu Store</button>
+        </form>
+
+        <label>
+          Chọn Store
+          <select id="store-select"></select>
+        </label>
+
+        <div class="actions">
+          <button id="sync-products-btn" type="button">Sync sản phẩm</button>
+          <button id="sync-boards-btn" type="button">Tạo/Sync board theo category</button>
+          <button id="pin-now-btn" type="button">Pin ngay 1 sản phẩm</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>3) Cấu hình pin tự động</h2>
+        <form id="job-form" class="form-grid">
+          <label class="checkbox">
+            <input type="checkbox" name="enabled" />
+            Bật tự động pin
+          </label>
+          <label>
+            Min phút/pin
+            <input type="number" name="minMinutes" min="1" value="40" required />
+          </label>
+          <label>
+            Max phút/pin
+            <input type="number" name="maxMinutes" min="1" value="120" required />
+          </label>
+          <button type="submit">Lưu lịch pin</button>
+        </form>
+
+        <p class="hint">Tick sản phẩm muốn pin. Sản phẩm đã pin sẽ tự động bị bỏ qua khi chạy.</p>
+        <div id="products-summary" class="summary-line"></div>
+        <table>
+          <thead>
+            <tr>
+              <th>Chọn</th>
+              <th>Tên sản phẩm</th>
+              <th>Category</th>
+              <th>Đã pin</th>
+              <th>Pin URL</th>
+            </tr>
+          </thead>
+          <tbody id="products-tbody"></tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <h2>4) Log & Báo cáo</h2>
+        <button id="refresh-report-btn" type="button">Refresh report</button>
+        <div id="report-box" class="report-grid"></div>
+        <div id="logs-box" class="logs"></div>
+      </section>
+    </main>
+
+    <template id="product-row-template">
+      <tr>
+        <td><input type="checkbox" class="product-check" /></td>
+        <td class="col-name"></td>
+        <td class="col-category"></td>
+        <td class="col-pinned"></td>
+        <td class="col-pin-url"></td>
+      </tr>
+    </template>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
